@@ -42,6 +42,47 @@ nav.addEventListener("click", (e) => {
   }
 });
 
+// Barra de progresso e topo compacto ao rolar
+const bar = document.getElementById("progress");
+const topbar = document.getElementById("topbar");
+let ticking = false;
+
+function onScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? window.scrollY / max : 0;
+  bar.style.transform = "scaleX(" + p + ")";
+  topbar.classList.toggle("is-scrolled", window.scrollY > 24);
+  ticking = false;
+}
+window.addEventListener("scroll", () => {
+  if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(onScroll);
+  }
+}, { passive: true });
+onScroll();
+
+// Entrada dos elementos ao rolar (com atraso escalonado dentro de cada grupo)
+const items = document.querySelectorAll(".reveal");
+items.forEach((el) => {
+  const siblings = Array.from(el.parentElement.children).filter((c) => c.classList.contains("reveal"));
+  el.style.setProperty("--d", (siblings.indexOf(el) % 3) * 0.1 + "s");
+});
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add("is-in");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  items.forEach((el) => io.observe(el));
+} else {
+  items.forEach((el) => el.classList.add("is-in"));
+}
+
 // Formulário -> mensagem no WhatsApp
 const form = document.getElementById("form");
 const err = document.getElementById("form-error");
@@ -55,6 +96,9 @@ form.addEventListener("submit", (e) => {
 
   if (!nome || !bairro || !itens) {
     err.hidden = false;
+    form.classList.remove("shake");
+    void form.offsetWidth;
+    form.classList.add("shake");
     return;
   }
   err.hidden = true;

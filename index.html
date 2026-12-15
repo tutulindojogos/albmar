@@ -8,8 +8,8 @@
   <meta property="og:title" content="Albmar Distribuidora de Bebidas">
   <meta property="og:description" content="Bebidas no atacado para bares, restaurantes, mercados e eventos.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0f2a3a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2a3a'/%3E%3Cpath d='M4 13c4-4 8 4 12 0s8 4 12 0M4 20c4-4 8 4 12 0s8 4 12 0' fill='none' stroke='%23d9a441' stroke-width='2.4'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a5a36">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a5a36'/%3E%3Cg fill='none' stroke='%23ffd23f' stroke-width='5' stroke-linejoin='miter'%3E%3Cpath d='M5 50 L17 14 L29 50 M10 38 H24'/%3E%3Cpath d='M35 50 V14 L47 36 L59 14 V50'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,15 +17,23 @@
 </head>
 <body>
 
-<header class="topbar">
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
   <div class="wrap topbar__in">
     <a class="brand" href="#inicio" aria-label="Albmar, início">
-      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" fill="currentColor"/>
-        <path d="M4 13c4-4 8 4 12 0s8 4 12 0M4 20c4-4 8 4 12 0s8 4 12 0" fill="none" stroke="#d9a441" stroke-width="2.4"/>
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="logo__bg" width="64" height="64"/>
+        <g class="logo__g">
+          <path class="logo__a" pathLength="100" d="M5 50 L17 14 L29 50"/>
+          <path class="logo__bar" pathLength="100" d="M10 38 H24"/>
+          <path class="logo__m" pathLength="100" d="M35 50 V14 L47 36 L59 14 V50"/>
+        </g>
       </svg>
-      <span class="brand__name">Albmar</span>
-      <span class="brand__sub">Distribuidora de Bebidas</span>
+      <span class="brand__txt">
+        <span class="brand__name">Albmar</span>
+        <span class="brand__sub">Distribuidora de Bebidas</span>
+      </span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav">
@@ -40,21 +48,28 @@
 <main>
 
 <section class="hero" id="inicio">
+  <div class="bubbles" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
   <div class="wrap hero__in">
     <div class="hero__text">
-      <p class="kicker">Distribuição de bebidas no atacado</p>
-      <h1>Estoque cheio,<br>freezer abastecido,<br>sem correria.</h1>
-      <p class="lead">A Albmar abastece bares, restaurantes, mercados, lanchonetes e eventos com cervejas, refrigerantes, águas, sucos, destilados e vinhos. Entrega programada e atendimento direto, de gente que conhece o seu pedido.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#orcamento">Pedir orçamento</a>
+      <p class="kicker hero__in-1">Distribuição de bebidas no atacado</p>
+      <h1>
+        <span class="ln"><span>Estoque cheio,</span></span>
+        <span class="ln"><span>freezer abastecido,</span></span>
+        <span class="ln"><span class="hl">sem correria.</span></span>
+      </h1>
+      <p class="lead hero__in-2">A Albmar abastece bares, restaurantes, mercados, lanchonetes e eventos com cervejas, refrigerantes, águas, sucos, destilados e vinhos. Entrega programada e atendimento direto, de gente que conhece o seu pedido.</p>
+      <div class="hero__actions hero__in-3">
+        <a class="btn btn--primary" href="#orcamento">Pedir orçamento <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href="#linhas">Ver linhas de produtos</a>
       </div>
     </div>
-    <aside class="hero__panel" aria-label="Resumo do atendimento">
+    <aside class="hero__panel hero__in-4" aria-label="Resumo do atendimento">
       <svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 30c40-24 80 24 120 0s80 24 120 0 80 24 120 0 40-12 40-12" />
-        <path d="M0 60c40-24 80 24 120 0s80 24 120 0 80 24 120 0 40-12 40-12" />
-        <path d="M0 90c40-24 80 24 120 0s80 24 120 0 80 24 120 0 40-12 40-12" />
+        <path d="M-200 30c40-24 80 24 120 0s80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0" />
+        <path d="M-200 60c40-24 80 24 120 0s80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0" />
+        <path d="M-200 90c40-24 80 24 120 0s80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0 80 24 120 0" />
       </svg>
       <dl class="facts">
         <div><dt>Entrega</dt><dd>Rotas programadas por região</dd></div>
@@ -66,36 +81,43 @@
   </div>
 </section>
 
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Cervejas</span><span>Refrigerantes</span><span>Águas</span><span>Sucos</span><span>Destilados</span><span>Vinhos</span><span>Gelo</span><span>Energéticos</span>
+    <span>Cervejas</span><span>Refrigerantes</span><span>Águas</span><span>Sucos</span><span>Destilados</span><span>Vinhos</span><span>Gelo</span><span>Energéticos</span>
+  </div>
+</div>
+
 <section class="section" id="linhas">
   <div class="wrap">
-    <header class="section__head">
+    <header class="section__head reveal">
       <p class="kicker">O que trabalhamos</p>
       <h2>Linhas de produtos</h2>
       <p class="section__intro">Um portfólio enxuto, com giro bom e disponibilidade ao longo do ano. Consulte marcas e embalagens atualizadas no orçamento.</p>
     </header>
 
     <ol class="lines">
-      <li>
+      <li class="reveal">
         <span class="lines__n">01</span>
         <div><h3>Cervejas</h3><p>Lata, long neck, garrafa 600 ml e barril. Das mais populares às premium e artesanais.</p></div>
       </li>
-      <li>
+      <li class="reveal">
         <span class="lines__n">02</span>
         <div><h3>Refrigerantes e energéticos</h3><p>Pet, lata e retornável, em embalagens para revenda e para consumo no local.</p></div>
       </li>
-      <li>
+      <li class="reveal">
         <span class="lines__n">03</span>
         <div><h3>Águas e sucos</h3><p>Água mineral com e sem gás, água de coco, sucos prontos e néctares.</p></div>
       </li>
-      <li>
+      <li class="reveal">
         <span class="lines__n">04</span>
         <div><h3>Destilados</h3><p>Cachaça, vodca, whisky, gin e licores para balcão, adega e revenda.</p></div>
       </li>
-      <li>
+      <li class="reveal">
         <span class="lines__n">05</span>
         <div><h3>Vinhos e espumantes</h3><p>Rótulos nacionais e importados para carta de restaurante, adega e presente.</p></div>
       </li>
-      <li>
+      <li class="reveal">
         <span class="lines__n">06</span>
         <div><h3>Gelo e descartáveis</h3><p>Gelo em barra e cubo, copos, guardanapos e itens de apoio para o seu evento.</p></div>
       </li>
@@ -105,16 +127,16 @@
 
 <section class="section section--dark" id="atendimento">
   <div class="wrap split">
-    <div>
+    <div class="reveal">
       <p class="kicker kicker--light">Quem atendemos</p>
       <h2>Do balcão ao evento, o mesmo cuidado.</h2>
     </div>
     <div class="split__body">
       <ul class="plain">
-        <li><strong>Bares e restaurantes.</strong> Reposição regular, sem deixar a casa na mão no fim de semana.</li>
-        <li><strong>Mercados e mercearias.</strong> Mix para gôndola e ponta de estoque, com negociação por volume.</li>
-        <li><strong>Lanchonetes e padarias.</strong> Pedidos menores, com frequência semanal ou quinzenal.</li>
-        <li><strong>Eventos e festas.</strong> Quantidade calculada pelo número de convidados e retirada do que sobrar, conforme combinado.</li>
+        <li class="reveal"><strong>Bares e restaurantes.</strong> Reposição regular, sem deixar a casa na mão no fim de semana.</li>
+        <li class="reveal"><strong>Mercados e mercearias.</strong> Mix para gôndola e ponta de estoque, com negociação por volume.</li>
+        <li class="reveal"><strong>Lanchonetes e padarias.</strong> Pedidos menores, com frequência semanal ou quinzenal.</li>
+        <li class="reveal"><strong>Eventos e festas.</strong> Quantidade calculada pelo número de convidados e retirada do que sobrar, conforme combinado.</li>
       </ul>
     </div>
   </div>
@@ -122,22 +144,22 @@
 
 <section class="section" id="como-pedir">
   <div class="wrap">
-    <header class="section__head">
+    <header class="section__head reveal">
       <p class="kicker">Passo a passo</p>
       <h2>Como pedir</h2>
     </header>
     <div class="steps">
-      <article>
+      <article class="reveal">
         <span class="steps__n">1</span>
         <h3>Conte o que você precisa</h3>
         <p>Envie a lista de produtos e quantidades pelo formulário abaixo ou direto no WhatsApp.</p>
       </article>
-      <article>
+      <article class="reveal">
         <span class="steps__n">2</span>
         <h3>Receba a proposta</h3>
         <p>Retornamos com valores, condições de pagamento e a data de entrega disponível para o seu endereço.</p>
       </article>
-      <article>
+      <article class="reveal">
         <span class="steps__n">3</span>
         <h3>Confirme e receba</h3>
         <p>Aprovado o pedido, ele entra na rota. Nas próximas compras, basta repetir a lista.</p>
@@ -148,7 +170,7 @@
 
 <section class="section section--sand" id="orcamento">
   <div class="wrap quote">
-    <div class="quote__side">
+    <div class="quote__side reveal">
       <p class="kicker">Orçamento</p>
       <h2>Fale com a Albmar</h2>
       <p>Preencha os dados e o pedido segue para o nosso WhatsApp, já com as informações organizadas. Se preferir, ligue.</p>
@@ -160,7 +182,7 @@
       </ul>
     </div>
 
-    <form class="form" id="form" novalidate>
+    <form class="form reveal" id="form" novalidate>
       <div class="field">
         <label for="nome">Nome</label>
         <input id="nome" name="nome" type="text" autocomplete="name" required>
@@ -191,7 +213,7 @@
         <textarea id="itens" name="itens" rows="5" placeholder="Ex.: 20 caixas de cerveja lata, 10 fardos de água sem gás..." required></textarea>
       </div>
       <p class="form__error" id="form-error" role="alert" hidden>Preencha nome, bairro/cidade e o que você precisa.</p>
-      <button class="btn btn--primary" type="submit">Enviar pelo WhatsApp</button>
+      <button class="btn btn--primary" type="submit">Enviar pelo WhatsApp <span class="arr" aria-hidden="true">→</span></button>
       <p class="form__note">Ao enviar, o WhatsApp abre com a mensagem pronta. Nenhum dado é guardado neste site.</p>
     </form>
   </div>
@@ -201,9 +223,19 @@
 
 <footer class="footer">
   <div class="wrap footer__in">
-    <div>
-      <p class="footer__brand">Albmar</p>
-      <p class="footer__small">Distribuidora de Bebidas</p>
+    <div class="footer__logo">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="logo__bg" width="64" height="64"/>
+        <g class="logo__g logo__g--static">
+          <path d="M5 50 L17 14 L29 50"/>
+          <path d="M10 38 H24"/>
+          <path d="M35 50 V14 L47 36 L59 14 V50"/>
+        </g>
+      </svg>
+      <div>
+        <p class="footer__brand">Albmar</p>
+        <p class="footer__small">Distribuidora de Bebidas</p>
+      </div>
     </div>
     <div class="footer__small">
       <p>Razão social Albmar Ltda. · CNPJ 00.000.000/0001-00</p>
